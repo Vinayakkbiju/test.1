@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Customers — KEY WEAR Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/admin/css/admin.css">
+</head>
+<body>
+  <div class="admin-shell">
+    <aside id="admin-sidebar" class="sidebar"></aside>
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar__left">
+          <button type="button" id="mobile-menu-btn" class="mobile-menu-btn" aria-label="Menu">☰</button>
+          <h1 id="topbar-title" class="topbar__title">Customers</h1>
+        </div>
+      </header>
+      <main class="page-content">
+        <div class="toolbar">
+          <input type="search" id="cust-q" class="field__input" placeholder="Search name, email, phone..." style="min-width:240px;">
+          <button type="button" id="cust-filter-btn" class="btn btn--secondary">Search</button>
+        </div>
+        <div class="card">
+          <div class="card__body" id="customers-mount"><div class="empty-state">Loading customers…</div></div>
+        </div>
+      </main>
+    </div>
+  </div>
+  <div id="cust-modal" class="modal-backdrop" hidden>
+    <div class="modal">
+      <div class="modal__head">
+        <h2 class="card__title">Customer Profile</h2>
+        <button type="button" id="cust-modal-close" class="btn btn--secondary btn--sm">✕</button>
+      </div>
+      <div class="modal__body" id="cust-modal-body"></div>
+    </div>
+  </div>
+  <script src="/admin/js/api.js"></script>
+  <script src="/admin/js/auth.js"></script>
+  <script src="/admin/js/layout.js"></script>
+  <script src="/admin/js/customers.js"></script>
+</body>
+</html>

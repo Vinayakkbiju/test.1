@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product Editor — KEY WEAR Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/admin/css/admin.css">
+</head>
+<body>
+  <div class="admin-shell">
+    <aside id="admin-sidebar" class="sidebar"></aside>
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar__left">
+          <button type="button" id="mobile-menu-btn" class="mobile-menu-btn" aria-label="Menu">☰</button>
+          <h1 id="topbar-title" class="topbar__title">Product Editor</h1>
+        </div>
+        <div class="topbar__actions">
+          <a href="/admin/products.html" class="btn btn--secondary btn--sm">← All Products</a>
+        </div>
+      </header>
+      <main class="page-content">
+        <div id="editor-alert" class="alert" hidden></div>
+
+        <form id="product-form" class="card">
+          <div class="card__head">
+            <h2 class="card__title">Product Details</h2>
+            <button type="submit" class="btn btn--primary">Save Product</button>
+          </div>
+          <div class="card__body">
+            <div class="grid-2">
+              <div class="field">
+                <label class="field__label" for="p-name">Product Name *</label>
+                <input type="text" id="p-name" class="field__input" required>
+              </div>
+              <div class="field">
+                <label class="field__label" for="p-slug">URL Slug *</label>
+                <input type="text" id="p-slug" class="field__input" required placeholder="e.g. keychain">
+              </div>
+            </div>
+            <div class="grid-3">
+              <div class="field">
+                <label class="field__label" for="p-price">Price (INR) *</label>
+                <input type="number" id="p-price" class="field__input" min="0" required>
+              </div>
+              <div class="field">
+                <label class="field__label" for="p-sale-price">Sale Price (optional)</label>
+                <input type="number" id="p-sale-price" class="field__input" min="0">
+              </div>
+              <div class="field">
+                <label class="field__label" for="p-status">Status</label>
+                <select id="p-status" class="field__select">
+                  <option value="draft">Draft</option>
+                  <option value="active">Active (Published)</option>
+                  <option value="archived">Archived</option>
+                </select>
+              </div>
+            </div>
+            <div class="grid-3">
+              <div class="field">
+                <label class="field__label" for="p-category">Category</label>
+                <select id="p-category" class="field__select"></select>
+              </div>
+              <div class="field">
+                <label class="field__label" for="p-tier">Tier Label</label>
+                <input type="text" id="p-tier" class="field__input" placeholder="e.g. Essential Edition">
+              </div>
+              <div class="field" style="justify-content:flex-end;">
+                <label style="display:flex;align-items:center;gap:8px;cursor:pointer;padding-bottom:8px;">
+                  <input type="checkbox" id="p-featured">
+                  <span><strong>Featured on Homepage</strong></span>
+                </label>
+              </div>
+            </div>
+            <div class="field">
+              <label class="field__label" for="p-short">Short Description</label>
+              <input type="text" id="p-short" class="field__input">
+            </div>
+            <div class="field">
+              <label class="field__label" for="p-desc">Full Description</label>
+              <textarea id="p-desc" class="field__textarea" rows="3"></textarea>
+            </div>
+          </div>
+        </form>
+
+        <div id="variants-section" class="card" hidden>
+          <div class="card__head">
+            <h2 class="card__title">Colour Variants &amp; Inventory</h2>
+            <button type="button" id="add-variant-btn" class="btn btn--primary btn--sm">+ Add Colour Variant</button>
+          </div>
+          <div class="card__body" id="variants-mount"></div>
+        </div>
+
+        <div id="images-section" class="card" hidden>
+          <div class="card__head">
+            <h2 class="card__title">Product &amp; Variant Images (R2)</h2>
+          </div>
+          <div class="card__body">
+            <div class="toolbar">
+              <input type="file" id="img-file" accept="image/jpeg,image/png,image/webp,image/avif" class="field__input">
+              <select id="img-variant" class="field__select"><option value="">All Variants (Shared)</option></select>
+              <input type="text" id="img-alt" class="field__input" placeholder="Alt text">
+              <button type="button" id="upload-img-btn" class="btn btn--primary">Upload Image</button>
+            </div>
+            <div id="images-mount" class="grid-3"></div>
+          </div>
+        </div>
+
+        <div id="movements-section" class="card" hidden>
+          <div class="card__head"><h2 class="card__title">Recent Stock Movements</h2></div>
+          <div class="card__body" id="movements-mount"></div>
+        </div>
+      </main>
+    </div>
+  </div>
+  <script src="/admin/js/api.js"></script>
+  <script src="/admin/js/auth.js"></script>
+  <script src="/admin/js/layout.js"></script>
+  <script src="/admin/js/product-editor.js"></script>
+</body>
+</html>

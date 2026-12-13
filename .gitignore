@@ -1,0 +1,16 @@
+# Environment & secrets
+.dev.vars
+.env
+.env.*
+!.dev.vars.example
+
+# Node & Wrangler
+node_modules/
+.wrangler/
+dist/
+coverage/
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+*.log

@@ -1,0 +1,461 @@
+/* ==========================================================================
+   KEY WEAR — Official Design System & Coastal Blue Tokens
+   Visual Identity: Creative Lifestyle Tech × Marketplace Clarity
+   Official Colour Palette — Coastal Blue:
+     - Sky Blue   (#8FBDD2) — Highlights and accents
+     - Ocean Blue (#5B87A5) — Secondary buttons and interactive elements
+     - Ice Blue   (#C7DFE3) — Section backgrounds and decorative surfaces
+     - Deep Slate (#2F3E46) — Primary text, buttons and navigation
+     - Sand       (#E6DFD2) — Main background and warm neutral surfaces
+     - White      (#FFFFFF) — Product cards where crisp contrast is needed
+   Typography:
+     - Display:     Bricolage Grotesque (bold, expressive, slightly condensed)
+     - Primary:     DM Sans (clean modern geometric sans-serif)
+     - Handwritten: Caveat (playful editorial annotations & brand accents)
+   ========================================================================== */
+
+:root {
+  /* Official Coastal Blue Palette */
+  --sky-blue: #8FBDD2;
+  --ocean-blue: #5B87A5;
+  --ice-blue: #C7DFE3;
+  --deep-slate: #2F3E46;
+  --sand: #E6DFD2;
+  --white: #FFFFFF;
+
+  /* Semantic Palette Aliases (keeps all subpages & components unified) */
+  --warm-ivory: var(--sand);
+  --silver-mist: var(--ice-blue);
+  --stone: var(--sky-blue);
+  --graphite: var(--ocean-blue);
+  --midnight: var(--deep-slate);
+  --cloud-dancer: var(--sand);
+  --oat-milk: var(--ice-blue);
+  --warm-stone: var(--sky-blue);
+  --espresso: var(--deep-slate);
+
+  /* Semantic Surfaces */
+  --bg-primary: #E6DFD2;              /* Sand — main background & warm neutral surfaces */
+  --bg-elevated: #F4EFE6;             /* Lightened Sand for inputs & subtle panels */
+  --bg-secondary: #C7DFE3;            /* Ice Blue — secondary sections & surfaces */
+  --bg-card: #FFFFFF;                 /* White — crisp contrast for product cards */
+  --bg-card-subtle: #FFFFFF;          /* White product cards */
+  --bg-photo: #F5F7F8;                /* Clean neutral studio surface behind device imagery */
+  --bg-stone: #8FBDD2;                /* Sky Blue — highlights & decorative surfaces */
+  --bg-stone-soft: rgba(143, 189, 210, 0.25);
+  --bg-ice-soft: rgba(199, 223, 227, 0.52);
+  --bg-dark: #2F3E46;                 /* Deep Slate — announcement bar, primary buttons, dark banners */
+  --bg-dark-hover: #243138;           /* Deeper Slate on hover */
+  --ocean-hover: #4A738F;             /* Deeper Ocean Blue on hover */
+
+  /* Typography Ink Hierarchy */
+  --text-primary: #2F3E46;            /* Deep Slate */
+  --text-secondary: #435762;          /* Muted Deep Slate (high contrast on Sand/Ice Blue) */
+  --text-tertiary: #586D78;           /* Subtle Slate */
+  --text-inverse: #FFFFFF;            /* White on Deep Slate / Ocean Blue */
+  --text-inverse-muted: rgba(230, 223, 210, 0.86);
+
+  /* Hairlines & Borders */
+  --border: rgba(47, 62, 70, 0.16);
+  --border-strong: rgba(47, 62, 70, 0.28);
+  --border-espresso: rgba(47, 62, 70, 0.34);
+  --border-dark: rgba(199, 223, 227, 0.24);
+
+  /* Coastal Blue Status & Feedback (zero unrelated accent colours) */
+  --status-stock-bg: rgba(199, 223, 227, 0.92);
+  --status-stock-fg: #2F3E46;
+  --status-stock-dot: #5B87A5;
+  --status-note-bg: rgba(143, 189, 210, 0.28);
+  --status-note-fg: #2F3E46;
+  --danger: #2F3E46;
+  --danger-bg: rgba(91, 135, 165, 0.14);
+
+  /* Typography Families */
+  --font-display: 'Bricolage Grotesque', 'Arial Narrow', sans-serif;
+  --font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-hand: 'Caveat', 'Comic Sans MS', cursive;
+
+  /* Fluid Editorial Type Scale */
+  --text-2xs: 0.6875rem;   /* 11px */
+  --text-xs: 0.75rem;      /* 12px */
+  --text-sm: 0.875rem;     /* 14px */
+  --text-base: 1rem;       /* 16px */
+  --text-lg: 1.125rem;     /* 18px */
+  --text-xl: 1.3125rem;    /* 21px */
+  --text-2xl: 1.625rem;    /* 26px */
+  --text-3xl: 2.125rem;    /* 34px */
+  --text-4xl: 2.875rem;    /* 46px */
+
+  /* Organic & Editorial Corner Radii */
+  --radius-xs: 8px;
+  --radius-sm: 12px;
+  --radius-md: 18px;
+  --radius-lg: 26px;
+  --radius-xl: 34px;
+  --radius-2xl: 44px;
+  --radius-pill: 9999px;
+
+  /* Crisp Editorial Shadows (derived from Deep Slate) */
+  --shadow-xs: 0 2px 6px rgba(47, 62, 70, 0.06);
+  --shadow-sm: 0 8px 22px rgba(47, 62, 70, 0.08);
+  --shadow-md: 0 16px 38px rgba(47, 62, 70, 0.12);
+  --shadow-lg: 0 26px 64px rgba(47, 62, 70, 0.18);
+
+  /* Layout Rhythm */
+  --container-max: 1380px;
+  --container-narrow: 940px;
+  --nav-height: 68px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-gentle: cubic-bezier(0.25, 0.9, 0.3, 1);
+  --duration-fast: 170ms;
+  --duration-base: 280ms;
+  --duration-slow: 480ms;
+}
+
+/* ---------- Base Reset ---------- */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+@view-transition {
+  navigation: auto;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+#site-header-mount,
+#site-footer-mount {
+  display: contents;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--nav-height) + 20px);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  background-color: var(--bg-primary);
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  line-height: 1.62;
+  color: var(--text-primary);
+  background-color: var(--bg-primary);
+  overflow-x: hidden;
+}
+
+::selection {
+  background-color: var(--ocean-blue);
+  color: var(--white);
+}
+
+img, picture, video, canvas, svg {
+  display: block;
+  max-width: 100%;
+}
+
+button, input, select, textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul, ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+h1, h2, h3, h4, h5, h6, p, figure, dl, dd {
+  margin: 0;
+}
+
+/* ---------- Accessibility ---------- */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: fixed;
+  top: -120px;
+  left: 18px;
+  z-index: 2000;
+  background-color: var(--deep-slate);
+  color: var(--white);
+  padding: 11px 20px;
+  border-radius: var(--radius-pill);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  transition: top var(--duration-fast) var(--ease-out);
+}
+
+.skip-link:focus {
+  top: 16px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--ocean-blue);
+  outline-offset: 3px;
+}
+
+/* ---------- Containers & Section Rhythm ---------- */
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: 28px;
+}
+
+.container--narrow {
+  max-width: var(--container-narrow);
+}
+
+.section {
+  position: relative;
+  padding-block: 84px;
+}
+
+.section--compact {
+  padding-block: 56px;
+}
+
+.section--oat,
+.section--mist,
+.section--ice {
+  background-color: var(--ice-blue);
+}
+
+.section--stone,
+.section--sky {
+  background-color: var(--sky-blue);
+}
+
+.section--espresso,
+.section--midnight,
+.section--slate {
+  background-color: var(--deep-slate);
+  color: var(--white);
+}
+
+.section--bordered {
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.hairline-divider {
+  height: 1px;
+  width: 100%;
+  background-color: var(--border);
+  border: 0;
+}
+
+/* ---------- Display & Editorial Typography ---------- */
+.display-campaign {
+  font-family: var(--font-display);
+  font-variation-settings: 'wdth' 80, 'opsz' 96;
+  font-weight: 800;
+  font-size: clamp(2.8rem, 6vw, 5.4rem);
+  line-height: 0.94;
+  letter-spacing: -0.025em;
+  text-transform: uppercase;
+  color: var(--deep-slate);
+}
+
+.display-hero {
+  font-family: var(--font-display);
+  font-variation-settings: 'wdth' 90, 'opsz' 96;
+  font-weight: 800;
+  font-size: clamp(2.4rem, 4.9vw, 4.35rem);
+  line-height: 1.01;
+  letter-spacing: -0.03em;
+  color: var(--deep-slate);
+}
+
+.display-section {
+  font-family: var(--font-display);
+  font-variation-settings: 'wdth' 90, 'opsz' 72;
+  font-weight: 800;
+  font-size: clamp(2rem, 3.6vw, 3.1rem);
+  line-height: 1.05;
+  letter-spacing: -0.028em;
+  color: var(--deep-slate);
+}
+
+.display-sub {
+  font-family: var(--font-display);
+  font-variation-settings: 'wdth' 94, 'opsz' 48;
+  font-weight: 700;
+  font-size: clamp(1.4rem, 2.2vw, 1.95rem);
+  line-height: 1.14;
+  letter-spacing: -0.022em;
+  color: var(--deep-slate);
+}
+
+.hand-note {
+  font-family: var(--font-hand);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1.08;
+}
+
+.lead {
+  font-family: var(--font-sans);
+  font-size: clamp(1.02rem, 1.28vw, 1.15rem);
+  line-height: 1.65;
+  color: var(--text-secondary);
+  max-width: 54ch;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-sans);
+  font-size: var(--text-2xs);
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--ocean-blue);
+}
+
+.eyebrow__flower {
+  width: 13px;
+  height: 13px;
+  color: var(--sky-blue);
+  flex-shrink: 0;
+}
+
+.section--oat .eyebrow__flower,
+.section--mist .eyebrow__flower,
+.section--ice .eyebrow__flower {
+  color: var(--ocean-blue);
+}
+
+.muted {
+  color: var(--text-secondary);
+}
+
+.label-caps {
+  font-family: var(--font-sans);
+  font-size: var(--text-2xs);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* ---------- Organic Decorative Shapes & Watermarks ---------- */
+.oversized-watermark {
+  font-family: var(--font-display);
+  font-variation-settings: 'wdth' 78, 'opsz' 96;
+  font-weight: 800;
+  font-size: clamp(5rem, 15vw, 13.5rem);
+  line-height: 0.85;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  color: rgba(143, 189, 210, 0.25);
+  pointer-events: none;
+  user-select: none;
+  white-space: nowrap;
+}
+
+.flower-motif {
+  display: inline-block;
+  color: var(--sky-blue);
+  pointer-events: none;
+  user-select: none;
+}
+
+@keyframes flower-spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.flower-motif--spin {
+  animation: flower-spin-slow 38s linear infinite;
+}
+
+/* ---------- Subtle Scroll Reveal ---------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity var(--duration-base) var(--ease-out),
+              transform var(--duration-base) var(--ease-out);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ---------- Responsive Rhythm ---------- */
+@media (max-width: 960px) {
+  :root {
+    --nav-height: 64px;
+  }
+
+  .section {
+    padding-block: 64px;
+  }
+
+  .section--compact {
+    padding-block: 44px;
+  }
+}
+
+@media (max-width: 640px) {
+  .container {
+    padding-inline: 18px;
+  }
+
+  .section {
+    padding-block: 50px;
+  }
+
+  .section--compact {
+    padding-block: 38px;
+  }
+}
+
+/* ---------- Reduced Motion Respect ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

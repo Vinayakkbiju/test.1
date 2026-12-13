@@ -1,0 +1,17 @@
+{
+  "name": "keywear-backend",
+  "version": "1.0.0",
+  "type": "module",
+  "private": true,
+  "description": "KEY WEAR Cloudflare Worker API, D1 migrations, and Static Assets backend",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "db:migrate:local": "wrangler d1 migrations apply keywear-db --local",
+    "db:migrate:remote": "wrangler d1 migrations apply keywear-db --remote",
+    "test": "node --test ../tests/unit.test.js"
+  },
+  "devDependencies": {
+    "wrangler": "^3.99.0"
+  }
+}

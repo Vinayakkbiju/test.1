@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Settings, Admins &amp; Logs — KEY WEAR Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/admin/css/admin.css">
+</head>
+<body>
+  <div class="admin-shell">
+    <aside id="admin-sidebar" class="sidebar"></aside>
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar__left">
+          <button type="button" id="mobile-menu-btn" class="mobile-menu-btn" aria-label="Menu">☰</button>
+          <h1 id="topbar-title" class="topbar__title">Store Settings, Admins &amp; Audit Logs</h1>
+        </div>
+      </header>
+      <main class="page-content">
+        <div class="card">
+          <div class="card__head"><h2 class="card__title">Store Settings</h2></div>
+          <form id="store-settings-form" class="card__body">
+            <div class="grid-3">
+              <div class="field"><label class="field__label" for="s-name">Store Name</label><input type="text" id="s-name" class="field__input"></div>
+              <div class="field"><label class="field__label" for="s-email">Support Email</label><input type="email" id="s-email" class="field__input"></div>
+              <div class="field"><label class="field__label" for="s-phone">Support Phone</label><input type="text" id="s-phone" class="field__input"></div>
+            </div>
+            <div class="grid-3">
+              <div class="field"><label class="field__label" for="s-currency">Currency</label><input type="text" id="s-currency" class="field__input" value="INR"></div>
+              <div class="field"><label class="field__label" for="s-symbol">Currency Symbol</label><input type="text" id="s-symbol" class="field__input" value="₹"></div>
+              <div class="field"><label class="field__label" for="s-threshold">Default Low-Stock Threshold</label><input type="number" id="s-threshold" class="field__input" value="5"></div>
+            </div>
+            <div class="field"><label class="field__label" for="s-announce">Announcement Bar Text</label><input type="text" id="s-announce" class="field__input"></div>
+            <button type="submit" class="btn btn--primary">Save Store Settings</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="card__head">
+            <h2 class="card__title">Administrator Accounts (RBAC)</h2>
+            <button type="button" id="new-admin-btn" class="btn btn--primary btn--sm">+ Add Administrator</button>
+          </div>
+          <div class="card__body" id="admins-mount"><div class="empty-state">Loading administrators…</div></div>
+        </div>
+
+        <div class="card">
+          <div class="card__head"><h2 class="card__title">Activity &amp; Audit Logs</h2></div>
+          <div class="card__body" id="logs-mount"><div class="empty-state">Loading activity logs…</div></div>
+        </div>
+      </main>
+    </div>
+  </div>
+  <script src="/admin/js/api.js"></script>
+  <script src="/admin/js/auth.js"></script>
+  <script src="/admin/js/layout.js"></script>
+  <script src="/admin/js/settings.js"></script>
+</body>
+</html>

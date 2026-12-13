@@ -1,0 +1,90 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Order Tracking â€” KEY WEAR</title>
+  <meta name="description" content="Track your KEY WEAR order status and shipment updates.">
+  <meta name="theme-color" content="#E6DFD2">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23E6DFD2' stroke='%232F3E46' stroke-width='1.5'/%3E%3Cg stroke='%232F3E46' stroke-width='1.8' fill='none'%3E%3Cellipse cx='16' cy='8.5' rx='3' ry='4.8'/%3E%3Cellipse cx='16' cy='23.5' rx='3' ry='4.8'/%3E%3Cellipse cx='16' cy='8.5' rx='3' ry='4.8' transform='rotate(60 16 16)'/%3E%3Cellipse cx='16' cy='23.5' rx='3' ry='4.8' transform='rotate(60 16 16)'/%3E%3Cellipse cx='16' cy='8.5' rx='3' ry='4.8' transform='rotate(120 16 16)'/%3E%3Cellipse cx='16' cy='23.5' rx='3' ry='4.8' transform='rotate(120 16 16)'/%3E%3C/g%3E%3Ccircle cx='16' cy='16' r='2.6' fill='%232F3E46'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,600..800&family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/design-system.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body data-page="tracking">
+  <div id="site-header-mount"></div>
+
+  <main id="main-content">
+    <div class="container">
+      <header class="page-head">
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          <a href="index.html">Home</a><span aria-hidden="true">/</span><span aria-current="page">Order Tracking</span>
+        </nav>
+        <span class="eyebrow" style="margin-top:16px;">
+          <svg class="eyebrow__flower" viewBox="0 0 24 24" fill="none" aria-hidden="true"><g stroke="currentColor" stroke-width="1.6"><ellipse cx="12" cy="6.2" rx="2.3" ry="3.8"/><ellipse cx="12" cy="17.8" rx="2.3" ry="3.8"/><ellipse cx="12" cy="6.2" rx="2.3" ry="3.8" transform="rotate(60 12 12)"/><ellipse cx="12" cy="17.8" rx="2.3" ry="3.8" transform="rotate(60 12 12)"/><ellipse cx="12" cy="6.2" rx="2.3" ry="3.8" transform="rotate(120 12 12)"/><ellipse cx="12" cy="17.8" rx="2.3" ry="3.8" transform="rotate(120 12 12)"/></g><circle cx="12" cy="12" r="2" fill="currentColor"/></svg>
+          Fulfilment &amp; Dispatch
+        </span>
+        <h1 class="display-section" style="margin-top:8px;">Track Your Order.</h1>
+        <p class="lead">Enter your Order ID and the email address or phone number used at checkout to check shipment status.</p>
+      </header>
+
+      <div class="tracking-shell" style="padding-bottom:80px;">
+        <div class="checkout-panel" style="margin-bottom:0;">
+          <form id="tracking-form" novalidate style="display:flex;flex-direction:column;gap:16px;">
+            <div class="field">
+              <label class="field__label" for="track-order-id">Order ID *</label>
+              <input type="text" id="track-order-id" class="field__input" placeholder="e.g. KW-1042" autocomplete="off" required>
+              <span class="field__error" id="err-track-order-id"></span>
+            </div>
+            <div class="field">
+              <label class="field__label" for="track-contact">Email Address or Phone Number *</label>
+              <input type="text" id="track-contact" class="field__input" placeholder="you@example.com or +91 98XXXXXXXX" required>
+              <span class="field__error" id="err-track-contact"></span>
+            </div>
+            <div>
+              <button type="submit" class="btn btn--primary btn--lg">Check Order Status</button>
+            </div>
+            <div id="tracking-result" hidden></div>
+          </form>
+
+          <div class="tracking-steps" aria-label="Order journey stages">
+            <div class="tracking-step"><strong>01 Â· Confirmed</strong>Order verified</div>
+            <div class="tracking-step"><strong>02 Â· Packed</strong>Prepared for dispatch</div>
+            <div class="tracking-step"><strong>03 Â· In Transit</strong>Carrier tracking active</div>
+            <div class="tracking-step"><strong>04 Â· Delivered</strong>Arrived at destination</div>
+          </div>
+        </div>
+
+        <aside aria-label="Shipping and support details">
+          <div class="info-card">
+            <h3>Carrier Integration Status</h3>
+            <p id="tracking-integration-note"></p>
+          </div>
+          <div class="info-card">
+            <h3>Shipping &amp; Delivery Policy</h3>
+            <p>Review courier options, dispatch expectations, and address guidelines on our Policies page.</p>
+            <a href="policies.html#shipping" class="text-link" style="margin-top:6px;align-self:flex-start;">View Shipping Policy â†’</a>
+          </div>
+          <div class="info-card">
+            <h3>Need Help with an Order?</h3>
+            <p>Reach out via our Support page with your order reference and our team will assist.</p>
+            <a href="contact.html" class="text-link" style="margin-top:6px;align-self:flex-start;">Contact Support â†’</a>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <div id="site-footer-mount"></div>
+
+  <script src="js/catalog.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/integrations.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/order-tracking.js"></script>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Products &amp; Inventory — KEY WEAR Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/admin/css/admin.css">
+</head>
+<body>
+  <div class="admin-shell">
+    <aside id="admin-sidebar" class="sidebar"></aside>
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar__left">
+          <button type="button" id="mobile-menu-btn" class="mobile-menu-btn" aria-label="Menu">☰</button>
+          <h1 id="topbar-title" class="topbar__title">Products &amp; Inventory</h1>
+        </div>
+        <div class="topbar__actions">
+          <a href="/admin/product-editor.html" class="btn btn--primary btn--sm">+ Add Product</a>
+        </div>
+      </header>
+      <main class="page-content">
+        <div class="toolbar">
+          <input type="search" id="prod-search" class="field__input" placeholder="Search products..." style="min-width:240px;">
+          <select id="prod-status" class="field__select">
+            <option value="">All Statuses</option>
+            <option value="active">Active</option>
+            <option value="draft">Draft</option>
+            <option value="archived">Archived</option>
+          </select>
+          <select id="prod-sort" class="field__select">
+            <option value="featured">Featured Order</option>
+            <option value="newest">Newest</option>
+            <option value="price_asc">Price: Low to High</option>
+            <option value="price_desc">Price: High to Low</option>
+          </select>
+          <button type="button" id="prod-filter-btn" class="btn btn--secondary">Apply</button>
+        </div>
+
+        <div class="card">
+          <div class="card__body" id="products-table-mount">
+            <div class="empty-state">Loading products…</div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+  <script src="/admin/js/api.js"></script>
+  <script src="/admin/js/auth.js"></script>
+  <script src="/admin/js/layout.js"></script>
+  <script src="/admin/js/products.js"></script>
+</body>
+</html>

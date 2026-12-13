@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Analytics &amp; Wishlists — KEY WEAR Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/admin/css/admin.css">
+</head>
+<body>
+  <div class="admin-shell">
+    <aside id="admin-sidebar" class="sidebar"></aside>
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar__left">
+          <button type="button" id="mobile-menu-btn" class="mobile-menu-btn" aria-label="Menu">☰</button>
+          <h1 id="topbar-title" class="topbar__title">Analytics &amp; Reports</h1>
+        </div>
+        <div class="topbar__actions">
+          <a href="/api/admin/analytics/sales?format=csv" class="btn btn--secondary btn--sm">Export Sales CSV</a>
+        </div>
+      </header>
+      <main class="page-content">
+        <div class="toolbar">
+          <input type="date" id="an-from" class="field__input">
+          <input type="date" id="an-to" class="field__input">
+          <select id="an-group" class="field__select">
+            <option value="day">By Day</option>
+            <option value="month">By Month</option>
+          </select>
+          <button type="button" id="an-apply" class="btn btn--secondary">Apply</button>
+        </div>
+        <div id="analytics-mount"><div class="empty-state">Loading analytics…</div></div>
+      </main>
+    </div>
+  </div>
+  <script src="/admin/js/api.js"></script>
+  <script src="/admin/js/auth.js"></script>
+  <script src="/admin/js/layout.js"></script>
+  <script src="/admin/js/analytics.js"></script>
+</body>
+</html>

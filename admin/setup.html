@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Initial Super Admin Setup — KEY WEAR Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/admin/css/admin.css">
+</head>
+<body data-auth-page="setup">
+  <main class="auth-shell">
+    <section class="auth-card">
+      <div class="auth-brand">
+        <span>KEY WEAR</span>
+        <span class="auth-brand__badge">One-Time Setup</span>
+      </div>
+      <p class="auth-sub">Provision the initial Super Admin account. This endpoint is permanently disabled once created.</p>
+
+      <div id="setup-alert" class="alert" hidden></div>
+
+      <form id="setup-form">
+        <div class="field">
+          <label class="field__label" for="setup-token">Initial Setup Token (from server env)</label>
+          <input type="password" id="setup-token" class="field__input" required autocomplete="off">
+        </div>
+        <div class="field">
+          <label class="field__label" for="setup-name">Full Name</label>
+          <input type="text" id="setup-name" class="field__input" required>
+        </div>
+        <div class="field">
+          <label class="field__label" for="setup-email">Email Address</label>
+          <input type="email" id="setup-email" class="field__input" required autocomplete="email">
+        </div>
+        <div class="field">
+          <label class="field__label" for="setup-password">Strong Password (10+ chars, upper, lower, digit)</label>
+          <input type="password" id="setup-password" class="field__input" required minlength="10" autocomplete="new-password">
+        </div>
+        <button type="submit" id="setup-submit" class="btn btn--primary" style="width:100%;">Create Super Admin</button>
+      </form>
+    </section>
+  </main>
+  <script src="/admin/js/api.js"></script>
+  <script src="/admin/js/login.js"></script>
+</body>
+</html>

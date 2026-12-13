@@ -1,0 +1,26 @@
+# Cloudflare Worker Local Development Secrets (.dev.vars)
+# Copy this file to .dev.vars and fill in real values. Never commit .dev.vars.
+
+# One-time Super Admin provisioning token (required for POST /api/admin/setup; automatically disabled once Super Admin exists)
+INITIAL_SETUP_TOKEN=replace-with-long-random-setup-token
+
+# Secret used to sign/verify session cookies & password reset tokens (min 32 random chars)
+SESSION_SECRET=replace-with-32-plus-char-random-secret
+
+# Allowed CORS origins (comma-separated, e.g. https://keywear.in,http://localhost:8787)
+ALLOWED_ORIGINS=http://localhost:8787,http://127.0.0.1:8787
+
+# Cloudflare Turnstile secret key (leave empty in local dev to skip external Turnstile verification, or use Cloudflare test key 1x0000000000000000000000000000000AA)
+TURNSTILE_SECRET_KEY=
+TURNSTILE_SITE_KEY=
+
+# Optional Payment Gateway credentials (only activated when configured)
+RAZORPAY_KEY_ID=
+RAZORPAY_KEY_SECRET=
+RAZORPAY_WEBHOOK_SECRET=
+STRIPE_SECRET_KEY=
+STRIPE_WEBHOOK_SECRET=
+
+# Optional Email / Password Reset delivery (Resend or MailChannels)
+EMAIL_API_KEY=
+EMAIL_FROM=noreply@keywear.in

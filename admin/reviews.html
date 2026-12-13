@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Review Moderation — KEY WEAR Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/admin/css/admin.css">
+</head>
+<body>
+  <div class="admin-shell">
+    <aside id="admin-sidebar" class="sidebar"></aside>
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar__left">
+          <button type="button" id="mobile-menu-btn" class="mobile-menu-btn" aria-label="Menu">☰</button>
+          <h1 id="topbar-title" class="topbar__title">Review Moderation</h1>
+        </div>
+      </header>
+      <main class="page-content">
+        <div class="toolbar">
+          <input type="search" id="rev-q" class="field__input" placeholder="Search customer, title, comment..." style="min-width:220px;">
+          <select id="rev-status" class="field__select">
+            <option value="">All Statuses</option>
+            <option value="pending" selected>Pending</option>
+            <option value="approved">Approved</option>
+            <option value="rejected">Rejected</option>
+            <option value="flagged">Flagged</option>
+          </select>
+          <select id="rev-rating" class="field__select">
+            <option value="">All Ratings</option>
+            <option value="5">5 Stars</option>
+            <option value="4">4 Stars</option>
+            <option value="3">3 Stars</option>
+            <option value="2">2 Stars</option>
+            <option value="1">1 Star</option>
+          </select>
+          <input type="date" id="rev-from" class="field__input" title="From date">
+          <input type="date" id="rev-to" class="field__input" title="To date">
+          <button type="button" id="rev-filter-btn" class="btn btn--secondary">Filter</button>
+        </div>
+
+        <div class="card">
+          <div class="card__body" id="reviews-mount">
+            <div class="empty-state">Loading reviews…</div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <div id="review-modal" class="modal-backdrop" hidden>
+    <div class="modal">
+      <div class="modal__head">
+        <h2 class="card__title" id="rev-modal-title">Review Details</h2>
+        <button type="button" id="rev-modal-close" class="btn btn--secondary btn--sm">✕</button>
+      </div>
+      <div class="modal__body" id="rev-modal-body"></div>
+      <div class="modal__foot" id="rev-modal-foot"></div>
+    </div>
+  </div>
+
+  <script src="/admin/js/api.js"></script>
+  <script src="/admin/js/auth.js"></script>
+  <script src="/admin/js/layout.js"></script>
+  <script src="/admin/js/reviews.js"></script>
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Orders — KEY WEAR Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/admin/css/admin.css">
+</head>
+<body>
+  <div class="admin-shell">
+    <aside id="admin-sidebar" class="sidebar"></aside>
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar__left">
+          <button type="button" id="mobile-menu-btn" class="mobile-menu-btn" aria-label="Menu">☰</button>
+          <h1 id="topbar-title" class="topbar__title">Orders &amp; Fulfilment</h1>
+        </div>
+      </header>
+      <main class="page-content">
+        <div class="toolbar">
+          <input type="search" id="ord-q" class="field__input" placeholder="Search order ref, customer..." style="min-width:220px;">
+          <select id="ord-status" class="field__select">
+            <option value="">All Order Statuses</option>
+            <option value="pending">Pending</option>
+            <option value="confirmed">Confirmed</option>
+            <option value="processing">Processing</option>
+            <option value="shipped">Shipped</option>
+            <option value="delivered">Delivered</option>
+            <option value="cancelled">Cancelled</option>
+            <option value="refunded">Refunded</option>
+          </select>
+          <select id="ord-pay" class="field__select">
+            <option value="">All Payment Statuses</option>
+            <option value="pending">Pending</option>
+            <option value="paid">Paid</option>
+            <option value="failed">Failed</option>
+            <option value="refunded">Refunded</option>
+          </select>
+          <button type="button" id="ord-filter-btn" class="btn btn--secondary">Filter</button>
+        </div>
+        <div class="card">
+          <div class="card__body" id="orders-mount"><div class="empty-state">Loading orders…</div></div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <div id="order-modal" class="modal-backdrop" hidden>
+    <div class="modal" style="max-width:740px;">
+      <div class="modal__head">
+        <h2 class="card__title" id="ord-modal-title">Order Details</h2>
+        <button type="button" id="ord-modal-close" class="btn btn--secondary btn--sm">✕</button>
+      </div>
+      <div class="modal__body" id="ord-modal-body"></div>
+    </div>
+  </div>
+
+  <script src="/admin/js/api.js"></script>
+  <script src="/admin/js/auth.js"></script>
+  <script src="/admin/js/layout.js"></script>
+  <script src="/admin/js/orders.js"></script>
+</body>
+</html>

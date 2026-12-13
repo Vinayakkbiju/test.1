@@ -1,0 +1,118 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shop All â€” KEY WEAR</title>
+  <meta name="description" content="Discover the KEY WEAR collection. Filter, sort, and search all eight finishes of the KEY WEAR Digital Smart Keychain.">
+  <meta name="theme-color" content="#E6DFD2">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23E6DFD2' stroke='%232F3E46' stroke-width='1.5'/%3E%3Cg stroke='%232F3E46' stroke-width='1.8' fill='none'%3E%3Cellipse cx='16' cy='8.5' rx='3' ry='4.8'/%3E%3Cellipse cx='16' cy='23.5' rx='3' ry='4.8'/%3E%3Cellipse cx='16' cy='8.5' rx='3' ry='4.8' transform='rotate(60 16 16)'/%3E%3Cellipse cx='16' cy='23.5' rx='3' ry='4.8' transform='rotate(60 16 16)'/%3E%3Cellipse cx='16' cy='8.5' rx='3' ry='4.8' transform='rotate(120 16 16)'/%3E%3Cellipse cx='16' cy='23.5' rx='3' ry='4.8' transform='rotate(120 16 16)'/%3E%3C/g%3E%3Ccircle cx='16' cy='16' r='2.6' fill='%232F3E46'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,600..800&family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/design-system.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body data-page="shop">
+  <div id="site-header-mount"></div>
+
+  <main id="main-content">
+    <div class="container">
+      <header class="shop-head">
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          <a href="index.html">Home</a>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">Shop All</span>
+        </nav>
+        <h1 class="display-section" style="margin-top:12px;">Shop All.</h1>
+        <p class="lead" style="margin-top:8px;">Discover the KEY WEAR Digital Smart Keychain across all eight vibrant finishes.</p>
+
+        <div class="shop-search-wrap">
+          <div class="search-field">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7.5"/><line x1="20" y1="20" x2="16.4" y2="16.4"/></svg>
+            <label for="shop-search-input" class="sr-only">Search products by name, colour, or feature</label>
+            <input type="search" id="shop-search-input" placeholder="Search by colour, product, or feature (e.g. Orange, OLED, GPS, USB-C)â€¦" autocomplete="off">
+          </div>
+          <div class="search-chips" id="shop-search-suggestions" aria-label="Popular searches"></div>
+        </div>
+      </header>
+
+      <div class="shop-toolbar">
+        <div class="shop-toolbar__left">
+          <button type="button" class="filter-toggle" id="filter-toggle" data-hide-desktop aria-expanded="false" aria-controls="filter-panel" hidden>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="7" y1="12" x2="17" y2="12"/><line x1="10" y1="17" x2="14" y2="17"/></svg>
+            Filters <span class="filter-toggle__count" id="filter-count"></span>
+          </button>
+          <p class="shop-count" id="shop-count" aria-live="polite">Loading collectionâ€¦</p>
+        </div>
+        <div class="shop-toolbar__right">
+          <div id="view-toggle-wrap" hidden>
+            <label class="sr-only" for="view-select">Collection view</label>
+            <select id="view-select" class="toolbar-select">
+              <option value="products">View: Products</option>
+              <option value="colours">View: All Colour Editions</option>
+            </select>
+          </div>
+          <label class="sr-only" for="sort-select">Sort products</label>
+          <select id="sort-select" class="toolbar-select">
+            <option value="featured">Sort: Featured</option>
+            <option value="newest">Sort: Newest</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="filter-panel" id="filter-panel" aria-label="Product filters"></div>
+
+      <div class="shop-grid" id="shop-grid" aria-live="polite" aria-busy="true">
+        <div class="skeleton-card" aria-hidden="true"><div class="skeleton-card__img"></div><div class="skeleton-card__line"></div><div class="skeleton-card__line skeleton-card__line--short"></div></div>
+        <div class="skeleton-card" aria-hidden="true"><div class="skeleton-card__img"></div><div class="skeleton-card__line"></div><div class="skeleton-card__line skeleton-card__line--short"></div></div>
+        <div class="skeleton-card" aria-hidden="true"><div class="skeleton-card__img"></div><div class="skeleton-card__line"></div><div class="skeleton-card__line skeleton-card__line--short"></div></div>
+        <div class="skeleton-card" aria-hidden="true"><div class="skeleton-card__img"></div><div class="skeleton-card__line"></div><div class="skeleton-card__line skeleton-card__line--short"></div></div>
+      </div>
+
+      <noscript><p class="muted" style="padding-block:24px;">Enable JavaScript to filter and add KEY WEAR items to your bag.</p></noscript>
+
+      <!-- Recently Viewed Products (shown when browsing history exists) -->
+      <section id="recently-viewed-section" class="recent-strip" hidden aria-labelledby="recent-heading">
+        <div class="section-head section-head__row" style="margin-bottom:20px;">
+          <div>
+            <span class="eyebrow">
+              <svg class="eyebrow__flower" viewBox="0 0 24 24" fill="none" aria-hidden="true"><g stroke="currentColor" stroke-width="1.6"><ellipse cx="12" cy="6.2" rx="2.3" ry="3.8"/><ellipse cx="12" cy="17.8" rx="2.3" ry="3.8"/><ellipse cx="12" cy="6.2" rx="2.3" ry="3.8" transform="rotate(60 12 12)"/><ellipse cx="12" cy="17.8" rx="2.3" ry="3.8" transform="rotate(60 12 12)"/><ellipse cx="12" cy="6.2" rx="2.3" ry="3.8" transform="rotate(120 12 12)"/><ellipse cx="12" cy="17.8" rx="2.3" ry="3.8" transform="rotate(120 12 12)"/></g><circle cx="12" cy="12" r="2" fill="currentColor"/></svg>
+              Your History
+            </span>
+            <h2 id="recent-heading" class="display-sub" style="margin-top:6px;">Recently Viewed</h2>
+          </div>
+        </div>
+        <div class="shop-grid" id="recently-viewed-grid" style="padding-top:0;"></div>
+      </section>
+
+      <!-- Future Accessories Scalability Section (no fake products) -->
+      <section id="accessories" style="margin-top:56px;padding:28px 26px;border-radius:var(--radius-xl);background:var(--ice-blue);border:1px solid var(--sky-blue);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px;" aria-labelledby="acc-note-title">
+        <div>
+          <span class="eyebrow">
+            <svg class="eyebrow__flower" viewBox="0 0 24 24" fill="none" aria-hidden="true"><g stroke="currentColor" stroke-width="1.6"><ellipse cx="12" cy="6.2" rx="2.3" ry="3.8"/><ellipse cx="12" cy="17.8" rx="2.3" ry="3.8"/><ellipse cx="12" cy="6.2" rx="2.3" ry="3.8" transform="rotate(60 12 12)"/><ellipse cx="12" cy="17.8" rx="2.3" ry="3.8" transform="rotate(60 12 12)"/><ellipse cx="12" cy="6.2" rx="2.3" ry="3.8" transform="rotate(120 12 12)"/><ellipse cx="12" cy="17.8" rx="2.3" ry="3.8" transform="rotate(120 12 12)"/></g><circle cx="12" cy="12" r="2" fill="currentColor"/></svg>
+            Collection Roadmap
+          </span>
+          <h2 id="acc-note-title" class="display-sub" style="margin-top:6px;">One Flagship. Eight Colours. Built to Grow.</h2>
+          <p class="muted" style="font-size:14px;margin-top:4px;max-width:58ch;">KEY WEAR launches exclusively with the Digital Smart Keychain in eight colour editions (with an integrated metal carabiner included). Standalone straps and accessories will appear here as soon as they are confirmed.</p>
+        </div>
+        <a href="collections.html" class="btn btn--secondary">Explore Collections</a>
+      </section>
+
+      <p class="muted" style="font-size:12px;text-align:center;padding-block:28px 64px;">Prices shown are editable placeholders until launch pricing is confirmed.</p>
+    </div>
+  </main>
+
+  <div id="site-footer-mount"></div>
+
+  <script src="js/catalog.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/integrations.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/shop.js"></script>
+</body>
+</html>

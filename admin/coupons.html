@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Coupons &amp; Discounts — KEY WEAR Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/admin/css/admin.css">
+</head>
+<body>
+  <div class="admin-shell">
+    <aside id="admin-sidebar" class="sidebar"></aside>
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar__left">
+          <button type="button" id="mobile-menu-btn" class="mobile-menu-btn" aria-label="Menu">☰</button>
+          <h1 id="topbar-title" class="topbar__title">Coupons &amp; Discounts</h1>
+        </div>
+        <div class="topbar__actions">
+          <button type="button" id="new-coupon-btn" class="btn btn--primary btn--sm">+ Create Coupon</button>
+        </div>
+      </header>
+      <main class="page-content">
+        <div class="card">
+          <div class="card__body" id="coupons-mount"><div class="empty-state">Loading coupons…</div></div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <div id="coupon-modal" class="modal-backdrop" hidden>
+    <div class="modal">
+      <div class="modal__head">
+        <h2 class="card__title">Create Coupon</h2>
+        <button type="button" id="cpn-modal-close" class="btn btn--secondary btn--sm">✕</button>
+      </div>
+      <form id="coupon-form" class="modal__body">
+        <div class="grid-2">
+          <div class="field"><label class="field__label" for="cp-code">Code *</label><input type="text" id="cp-code" class="field__input" required placeholder="WELCOME10"></div>
+          <div class="field"><label class="field__label" for="cp-type">Type</label><select id="cp-type" class="field__select"><option value="percentage">Percentage (%)</option><option value="fixed">Fixed Amount (₹)</option></select></div>
+        </div>
+        <div class="grid-3">
+          <div class="field"><label class="field__label" for="cp-val">Value *</label><input type="number" id="cp-val" class="field__input" min="1" required></div>
+          <div class="field"><label class="field__label" for="cp-min">Min Order (₹)</label><input type="number" id="cp-min" class="field__input" min="0" value="0"></div>
+          <div class="field"><label class="field__label" for="cp-max">Max Discount (₹)</label><input type="number" id="cp-max" class="field__input" min="0"></div>
+        </div>
+        <div class="grid-2">
+          <div class="field"><label class="field__label" for="cp-limit">Total Usage Limit</label><input type="number" id="cp-limit" class="field__input" min="1"></div>
+          <div class="field"><label class="field__label" for="cp-per-cust">Per-Customer Limit</label><input type="number" id="cp-per-cust" class="field__input" min="1" value="1"></div>
+        </div>
+        <div class="grid-2">
+          <div class="field"><label class="field__label" for="cp-start">Start Date</label><input type="datetime-local" id="cp-start" class="field__input"></div>
+          <div class="field"><label class="field__label" for="cp-end">Expiry Date</label><input type="datetime-local" id="cp-end" class="field__input"></div>
+        </div>
+        <div class="field"><label class="field__label" for="cp-desc">Description</label><input type="text" id="cp-desc" class="field__input"></div>
+        <div class="modal__foot" style="padding:14px 0 0;border-top:1px solid var(--border);">
+          <button type="submit" class="btn btn--primary">Save Coupon</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="/admin/js/api.js"></script>
+  <script src="/admin/js/auth.js"></script>
+  <script src="/admin/js/layout.js"></script>
+  <script src="/admin/js/coupons.js"></script>
+</body>
+</html>

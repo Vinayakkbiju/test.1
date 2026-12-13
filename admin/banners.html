@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Banners &amp; Homepage CMS — KEY WEAR Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/admin/css/admin.css">
+</head>
+<body>
+  <div class="admin-shell">
+    <aside id="admin-sidebar" class="sidebar"></aside>
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar__left">
+          <button type="button" id="mobile-menu-btn" class="mobile-menu-btn" aria-label="Menu">☰</button>
+          <h1 id="topbar-title" class="topbar__title">Banners &amp; Homepage CMS</h1>
+        </div>
+        <div class="topbar__actions">
+          <button type="button" id="new-banner-btn" class="btn btn--primary btn--sm">+ New Banner</button>
+        </div>
+      </header>
+      <main class="page-content">
+        <div class="card">
+          <div class="card__head"><h2 class="card__title">Promotional &amp; Hero Banners</h2></div>
+          <div class="card__body" id="banners-mount"><div class="empty-state">Loading banners…</div></div>
+        </div>
+
+        <div class="card">
+          <div class="card__head">
+            <h2 class="card__title">Homepage Sections</h2>
+            <button type="button" id="new-section-btn" class="btn btn--secondary btn--sm">+ Add Section</button>
+          </div>
+          <div class="card__body" id="sections-mount"><div class="empty-state">Loading homepage sections…</div></div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <div id="banner-modal" class="modal-backdrop" hidden>
+    <div class="modal">
+      <div class="modal__head">
+        <h2 class="card__title" id="ban-modal-title">Banner</h2>
+        <button type="button" id="ban-modal-close" class="btn btn--secondary btn--sm">✕</button>
+      </div>
+      <form id="banner-form" class="modal__body">
+        <input type="hidden" id="b-id">
+        <div class="field"><label class="field__label" for="b-title">Headline *</label><input type="text" id="b-title" class="field__input" required></div>
+        <div class="field"><label class="field__label" for="b-subtitle">Subtitle</label><input type="text" id="b-subtitle" class="field__input"></div>
+        <div class="grid-2">
+          <div class="field">
+            <label class="field__label" for="b-desktop">Desktop Image URL *</label>
+            <input type="text" id="b-desktop" class="field__input" required>
+            <input type="file" id="b-desktop-file" accept="image/jpeg,image/png,image/webp,image/avif" style="margin-top:6px;">
+          </div>
+          <div class="field">
+            <label class="field__label" for="b-mobile">Mobile Image URL (optional)</label>
+            <input type="text" id="b-mobile" class="field__input">
+            <input type="file" id="b-mobile-file" accept="image/jpeg,image/png,image/webp,image/avif" style="margin-top:6px;">
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="field"><label class="field__label" for="b-btn-text">CTA Button Text</label><input type="text" id="b-btn-text" class="field__input" placeholder="Shop Now"></div>
+          <div class="field"><label class="field__label" for="b-btn-url">CTA Destination URL</label><input type="text" id="b-btn-url" class="field__input" placeholder="shop.html"></div>
+        </div>
+        <div class="grid-3">
+          <div class="field">
+            <label class="field__label" for="b-status">Status</label>
+            <select id="b-status" class="field__select">
+              <option value="draft">Draft</option>
+              <option value="published">Published</option>
+              <option value="disabled">Disabled</option>
+            </select>
+          </div>
+          <div class="field"><label class="field__label" for="b-order">Display Order</label><input type="number" id="b-order" class="field__input" value="1"></div>
+          <div class="field"><label class="field__label" for="b-start">Start At (optional)</label><input type="datetime-local" id="b-start" class="field__input"></div>
+        </div>
+        <div class="field"><label class="field__label" for="b-end">End At (optional)</label><input type="datetime-local" id="b-end" class="field__input"></div>
+        <div class="modal__foot" style="padding:14px 0 0;border-top:1px solid var(--border);">
+          <button type="submit" class="btn btn--primary">Save Banner</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="/admin/js/api.js"></script>
+  <script src="/admin/js/auth.js"></script>
+  <script src="/admin/js/layout.js"></script>
+  <script src="/admin/js/banners.js"></script>
+</body>
+</html>

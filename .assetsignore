@@ -1,0 +1,10 @@
+worker/
+migrations/
+tests/
+.dev.vars
+.dev.vars.example
+.gitignore
+.git/
+node_modules/
+.wrangler/
+README.md
